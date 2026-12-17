@@ -1,0 +1,13 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.24"
+evm_version = "paris"     # conservative target for the Arbitrum Orbit chain
+optimizer = true
+optimizer_runs = 10000
+bytecode_hash = "none"
+
+[rpc_endpoints]
+rh_testnet = "https://rpc.testnet.chain.robinhood.com"
+rh_mainnet = "https://rpc.mainnet.chain.robinhood.com"

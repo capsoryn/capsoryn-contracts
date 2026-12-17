@@ -1,0 +1,6 @@
+ReceiptRegistryTest:testFuzz_anyNonZeroRoot(bytes32,bytes32,bytes32) (runs: 256, μ: 35831, ~: 36111)
+ReceiptRegistryTest:test_anchorEmits() (gas: 36917)
+ReceiptRegistryTest:test_batch() (gas: 51228)
+ReceiptRegistryTest:test_batchLengthMismatch() (gas: 32754)
+ReceiptRegistryTest:test_emptyRootReverts() (gas: 30115)
+ReceiptRegistryTest:test_noStorageWritten() (gas: 34053)
