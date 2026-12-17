@@ -1,0 +1,4 @@
+capsoryn-contracts
+Copyright 2026 the Capsoryn authors. Licensed under the Apache License, Version 2.0.
+
+  forge-std   Apache-2.0 OR MIT   https://github.com/foundry-rs/forge-std   (git submodule, tests and scripts only)
