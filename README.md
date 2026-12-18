@@ -19,7 +19,7 @@ A receipt proves the record wasn't changed after it was published. It doesn't pr
 | Network | Chain id | Address |
 |---|---|---|
 | Robinhood Chain testnet | 46630 | [`0x07b3205dC7f1aC7C7fa8492445d9544B6553c2Cb`](https://explorer.testnet.chain.robinhood.com/address/0x07b3205dC7f1aC7C7fa8492445d9544B6553c2Cb) (source verified) |
-| Robinhood Chain mainnet | 4663 | [`0x2a125dD8bE1FCA55ba5cfAf2BFAc815Afe1D9430`](https://robinhoodchain.blockscout.com/address/0x2a125dD8bE1FCA55ba5cfAf2BFAc815Afe1D9430) (block 140707864) |
+| Robinhood Chain mainnet | 4663 | [`0x2a125dD8bE1FCA55ba5cfAf2BFAc815Afe1D9430`](https://robinhoodchain.blockscout.com/address/0x2a125dD8bE1FCA55ba5cfAf2BFAc815Afe1D9430) (block 140707864, source verified) |
 
 ## Build, test, deploy
 
@@ -40,6 +40,8 @@ The deployed code must equal the local build (with `bytecode_hash = "none"`, so 
 [ "$(cast code <address> -r <rpc>)" = "$(forge inspect ReceiptRegistry deployedBytecode)" ] && echo match
 ```
 
-To verify the source on the explorer, use `forge verify-contract … --verifier blockscout`. The mainnet explorer's API sits behind a bot check that blocks scripts, so for mainnet use the explorer page instead: **Verify & publish**, method *Solidity (Standard JSON input)*, compiler `v0.8.24+commit.e11b9ed9`, file `verify/ReceiptRegistry.standard-input.json`.
+Blockscout lists both deployments as *partially* verified. That is expected: the build leaves out the metadata hash (`bytecode_hash = "none"`) so that anyone can reproduce the exact bytecode, and Blockscout only calls a match *full* when the hash is there. The mainnet deployment was matched automatically from the verified testnet one, since the bytecode is identical.
+
+To verify a new deployment, use `forge verify-contract … --verifier blockscout`. The mainnet explorer's API sits behind a bot check that blocks scripts, so for mainnet use the explorer page instead: **Verify & publish**, method *Solidity (Standard JSON input)*, compiler `v0.8.24+commit.e11b9ed9`, file `verify/ReceiptRegistry.standard-input.json`.
 
 License: Apache-2.0
